@@ -140,23 +140,79 @@ extensão/
 
 ---
 
-## 🛠️ Como Instalar no Google Chrome
+## 🛠️ Como Instalar e Executar (Passo a Passo)
 
-### 1. Compilar os arquivos da extensão
-No terminal, execute:
+### 📋 Pré-requisitos
+- **Google Chrome** (ou navegadores baseados em Chromium, como Microsoft Edge, Brave, Opera, etc.).
+- **Node.js** (versão 18 ou superior instalada na máquina) — necessário para executar o script de validação e compilação da pasta `dist/`.
+- **Git** (opcional, para clonar o repositório).
+
+---
+
+### Passo 1: Baixar o Projeto
+
+Você pode obter o código do projeto de duas maneiras:
+
+#### Opção A: Clonar via Git (Recomendado para desenvolvedores)
+Abra o terminal e execute:
+```bash
+git clone https://github.com/EduardoNobilioni/TextSwitch.git
+cd TextSwitch
+```
+
+#### Opção B: Baixar arquivo ZIP
+1. Acesse o repositório: [github.com/EduardoNobilioni/TextSwitch](https://github.com/EduardoNobilioni/TextSwitch)
+2. Clique no botão verde **Code** e depois em **Download ZIP**.
+3. Extraia o arquivo `.zip` em uma pasta de sua preferência no seu computador.
+4. Abra o terminal nessa pasta extraída.
+
+---
+
+### Passo 2: Compilar os Arquivos da Extensão (Build)
+
+O projeto foi construído em **Vanilla JavaScript** e APIs nativas da Web, possuindo **zero dependências externas no runtime** (não há necessidade de baixar pacotes externos pesados no `node_modules`).
+
+Para validar os arquivos e gerar a pasta oficial da extensão, execute no terminal:
 
 ```bash
 npm run build
 ```
+*(Alternativamente, você pode executar diretamente: `node build.js`)*
 
-O script validará o manifesto, checará todos os assets e gerará a pasta `dist/`.
+O script realizará as seguintes ações:
+1. Valida o manifesto (`src/manifest.json`) conforme as diretrizes do Chrome Manifest V3.
+2. Verifica se todos os ícones (`16px`, `32px`, `48px`, `128px`), páginas HTML e scripts estão íntegros.
+3. Cria e popula a pasta [`dist`](file:///c:/Users/eduar/OneDrive/Documents/GitHub/extens%C3%A3o/dist) com todos os arquivos prontos para o navegador.
 
-### 2. Carregar no navegador
-1. Abra o Chrome e vá para `chrome://extensions/`.
-2. No canto superior direito, ative a chave **Modo do desenvolvedor**.
-3. Clique em **Carregar sem compactação** (ou *Load unpacked*).
-4. Selecione a pasta [`dist`](file:///c:/Users/eduar/OneDrive/Documents/GitHub/extens%C3%A3o/dist).
-5. O ícone oficial **⇄ TextSwitch** aparecerá na barra de ferramentas do seu Chrome.
+---
+
+### Passo 3: Carregar no Google Chrome
+
+1. Abra o Google Chrome e digite na barra de endereços:
+   ```text
+   chrome://extensions/
+   ```
+2. No canto superior direito da página, ative a chave **Modo do desenvolvedor** (*Developer mode*).
+3. No canto superior esquerdo, clique no botão **Carregar sem compactação** (*Load unpacked*).
+4. Na janela de seleção, selecione a pasta **`dist`** gerada dentro da pasta do projeto.
+5. Pronto! A extensão **⇄ TextSwitch** estará instalada e ativa.
+6. **Dica**: Clique no ícone de quebra-cabeça 🧩 na barra de ferramentas do Chrome e fixe o **TextSwitch** para acesso rápido.
+
+---
+
+## 💡 Como Usar no Dia a Dia
+
+1. **Acessar o Painel de Configurações**:
+   - Clique no ícone da extensão para abrir o popup rápido e clique em **⚙ Configurações**.
+   - Ou clique com o botão direito no ícone do Chrome e selecione **Opções**.
+2. **Cadastrar ou Importar Templates**:
+   - Clique em **+ Novo Template** para criar atalhos personalizados (ex.: atalho: `/ola`, conteúdo: `Olá! Como posso ajudar hoje?`).
+   - Use os botões rápidos de variáveis para inserir `{data}`, `{hora}` ou criar menus interativos `{formmenu}`.
+   - Ou vá na aba **Importar / Exportar** e importe seus templates ou o arquivo de exemplo [`examples/text-blaze-sample.json`](file:///c:/Users/eduar/OneDrive/Documents/GitHub/extens%C3%A3o/examples/text-blaze-sample.json).
+3. **Expandir em Qualquer Site**:
+   - Abra qualquer campo de texto na web (Gmail, WhatsApp Web, Discord, Jira, Zendesk, Notion, formulários, etc.).
+   - Digite o atalho cadastrado (ex.: `/ola`).
+   - Pressione <kbd>Espaço</kbd>, <kbd>Enter</kbd> ou <kbd>Tab</kbd> (conforme configurado) para expandir instantaneamente!
 
 ---
 
